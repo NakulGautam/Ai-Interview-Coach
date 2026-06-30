@@ -43,9 +43,14 @@ const handleSubmit = async () => {
 
     navigate("/dashboard");
   } catch (error) {
-    console.log(error);
-    alert("Login Failed");
+    if (error.response?.status === 401) {
+    alert("Account not found or incorrect password.\nPlease register first or check your credentials.");
+  } else {
+    alert("Something went wrong. Please try again.");
   }
+
+  console.error(error);
+}
 };
 
   return (
